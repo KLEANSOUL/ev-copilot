@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#080c14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="EV Copilot" />
+    <meta name="description" content="Tu copiloto inteligente para el coche eléctrico" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>EV Copilot</title>
+    <style>
+      /* Splash screen while app loads */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        background: #080c14;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        transition: opacity .4s ease;
+      }
+      #splash img { width: 140px; height: 140px; border-radius: 32px; }
+      #splash p {
+        margin-top: 20px; color: #4a6a8a;
+        font-family: 'DM Sans', sans-serif; font-size: 13px;
+        letter-spacing: 2px; text-transform: uppercase;
+      }
+      #splash.hidden { opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body style="margin:0;background:#080c14">
+    <!-- Splash screen -->
+    <div id="splash">
+      <img src="/logo.svg" alt="EV Copilot" />
+      <p>Cargando...</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Hide splash once React mounts
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const s = document.getElementById('splash');
+          if (s) { s.classList.add('hidden'); setTimeout(() => s.remove(), 400); }
+        }, 800);
+      });
+    </script>
+  </body>
+</html>

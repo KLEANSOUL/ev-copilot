@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1626"/>
+      <stop offset="100%" style="stop-color:#080c14"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" style="stop-color:#00e5a0"/>
+      <stop offset="100%" style="stop-color:#00b4d8"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00e5a0;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00b4d8;stop-opacity:0.2"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="roundedRect">
+      <rect width="400" height="400" rx="88" ry="88"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="400" rx="88" ry="88" fill="url(#bg)"/>
+
+  <!-- Subtle grid lines -->
+  <g opacity="0.04" stroke="#00e5a0" stroke-width="1">
+    <line x1="0" y1="100" x2="400" y2="100"/>
+    <line x1="0" y1="200" x2="400" y2="200"/>
+    <line x1="0" y1="300" x2="400" y2="300"/>
+    <line x1="100" y1="0" x2="100" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="400"/>
+    <line x1="300" y1="0" x2="300" y2="400"/>
+  </g>
+
+  <!-- Outer ring arc -->
+  <circle cx="200" cy="185" r="130" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="580 820" stroke-dashoffset="150" opacity="0.6"/>
+
+  <!-- Inner ring arc -->
+  <circle cx="200" cy="185" r="108" fill="none" stroke="#00e5a0" stroke-width="0.8" opacity="0.15"/>
+
+  <!-- Glow blob behind bolt -->
+  <ellipse cx="200" cy="185" rx="70" ry="80" fill="#00e5a0" opacity="0.06" filter="url(#softglow)"/>
+
+  <!-- Lightning bolt — main shape -->
+  <polygon
+    points="225,72 155,198 198,198 175,298 252,168 205,168"
+    fill="url(#bolt)"
+    filter="url(#glow)"
+  />
+
+  <!-- Lightning bolt — inner highlight -->
+  <polygon
+    points="220,90 168,185 200,185 182,265 238,178 204,178"
+    fill="white"
+    opacity="0.12"
+  />
+
+  <!-- Small dot accents -->
+  <circle cx="148" cy="155" r="3" fill="#00e5a0" opacity="0.5"/>
+  <circle cx="258" cy="148" r="2" fill="#00b4d8" opacity="0.4"/>
+  <circle cx="265" cy="225" r="3.5" fill="#00e5a0" opacity="0.3"/>
+  <circle cx="138" cy="230" r="2.5" fill="#00b4d8" opacity="0.35"/>
+
+  <!-- Wordmark -->
+  <text x="200" y="348" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif"
+    font-size="28" font-weight="600" fill="#e8eaf0" text-anchor="middle" letter-spacing="1">
+    EV Copilot
+  </text>
+
+  <!-- Tagline -->
+  <text x="200" y="372" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif"
+    font-size="13" font-weight="400" fill="#4a6a8a" text-anchor="middle" letter-spacing="2.5">
+    SMART DRIVING
+  </text>
+</svg>
